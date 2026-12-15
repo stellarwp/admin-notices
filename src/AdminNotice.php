@@ -422,8 +422,8 @@ class AdminNotice
     public function enqueueScript(
         string $source,
         array $dependencies = [],
-        string $version = null,
-        array $args = null
+        ?string $version = null,
+        ?array $args = null
     ): self {
         if ($args === null) {
             $args = ['strategy' => 'defer'];
@@ -448,7 +448,7 @@ class AdminNotice
     public function enqueueStylesheet(
         string $source,
         array $dependencies = [],
-        string $version = null,
+        ?string $version = null,
         string $media = 'all'
     ): self {
         $this->styleToEnqueue = new Style($source, $dependencies, $version, $media);
